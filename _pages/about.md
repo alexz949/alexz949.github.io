@@ -21,7 +21,7 @@ selected_papers: false # the theme's block is titled "selected publications"; "s
 social: false # contact icons are shown under the photo instead (profile.more_info)
 
 announcements:
-  enabled: false # set to true once there are items in the `_news` folder
+  enabled: false # the theme puts news after the papers; it is added above "selected papers" below instead (items live in `_news`)
   scrollable: true # adds a vertical scroll bar if there are more than 3 news items
   limit: 5 # leave blank to include all the news in the `_news` folder
 
@@ -58,7 +58,11 @@ I obtained a B.S. in Computer Science and Statistical Science from Wake Forest U
 
 {% include paper_box_style.liquid %}
 
-<h2 style="clear: both"><a href="{{ '/papers/' | relative_url }}" style="color: inherit">selected papers</a></h2>
+<h2 style="clear: both"><a href="{{ '/news/' | relative_url }}" style="color: inherit">news</a></h2>
+
+{% include news.liquid limit=true %}
+
+<h2><a href="{{ '/papers/' | relative_url }}" style="color: inherit">selected papers</a></h2>
 
 <div class="paper-box">
   <h3>publications</h3>

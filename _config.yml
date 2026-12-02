@@ -84,6 +84,10 @@ jekyll-archives:
 display_tags: [] # tags shown on the front page of the blog
 display_categories: [] # categories shown on the front page of the blog
 
+collections:
+  news:
+    output: false # one-line items shown in the news list on the about page
+
 # -----------------------------------------------------------------------------
 # Jekyll settings
 # -----------------------------------------------------------------------------
