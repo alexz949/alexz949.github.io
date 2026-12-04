@@ -1,7 +1,7 @@
 ---
 layout: page
 permalink: /papers/
-title: papers
+title: Papers
 description: "* denotes equal contribution"
 nav: true
 nav_order: 2

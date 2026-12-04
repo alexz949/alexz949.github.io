@@ -1,7 +1,7 @@
 ---
 layout: page
 permalink: /cv/
-title: cv
+title: CV
 nav: false # reachable via the CV icon under the photo
 nav_order: 5
 ---

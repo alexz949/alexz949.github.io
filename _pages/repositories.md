@@ -1,7 +1,7 @@
 ---
 layout: page
 permalink: /repositories/
-title: repositories
+title: Repositories
 description: code and experiments on GitHub # edit _data/repositories.yml to choose which profile and repos appear here
 nav: false # hidden from the navbar; page still at /repositories/
 nav_order: 4
