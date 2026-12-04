@@ -52,13 +52,16 @@ I obtained a B.S. in Computer Science and Statistical Science from Wake Forest U
   .profile-links a { color: var(--global-text-color); }
   .profile-links a:hover { color: var(--global-theme-color); }
   @media (max-width: 575.98px) {
-    .profile.float-right { float: none !important; max-width: 220px; margin: 0 auto 1rem; }
+    /* Tailwind's layered float utility outranks an override here, so on phones the profile
+       spans the full width (and stacks above the text) with the photo centered inside it. */
+    .profile { width: 100%; margin: 0 0 1rem; }
+    .profile figure { max-width: 220px; margin: 0 auto; }
   }
 </style>
 
 {% include paper_box_style.liquid %}
 
-<h2 style="clear: both"><a href="{{ '/news/' | relative_url }}" style="color: inherit">news</a></h2>
+<h2 style="clear: both; padding-top: 1rem"><a href="{{ '/news/' | relative_url }}" style="color: inherit">news</a></h2>
 
 {% include news.liquid limit=true %}
 
