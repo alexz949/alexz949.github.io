@@ -1,0 +1,889 @@
+/* ---------------------------------------------------------------------------
+ * Tokens
+ *
+ * Colour, links and tiles follow Apple's product pages: semibold headlines,
+ * blue text links that end in a chevron, borderless tiles with large corners.
+ * The type is deliberately a size or two smaller than Apple's and running copy
+ * is only slightly dimmed, so the page stays quiet and dense.
+ *
+ * Glass follows Apple's guidance for Liquid Glass:
+ *  - Glass is only the layer that floats above the page (the navigation pill).
+ *    Content sits on plain tiles with plain controls.
+ *  - Glass has no colour or light of its own. It takes both from whatever is
+ *    behind it, so the page background is plain and there are no glows.
+ *  - Content that scrolls under the pill is softened first (scroll edge effect).
+ * ------------------------------------------------------------------------ */
+
+:root {
+  color-scheme: light;
+  --bg: #f5f5f7;
+  --text: #1d1d1f;
+  --muted: #6e6e73;
+  --soft: #424245;
+  --theme: #0066cc;
+  --award: #bf4800;
+  --divider: rgba(0, 0, 0, 0.1);
+
+  --card: #ffffff;
+  --card-border: transparent;
+  --card-shadow: none;
+  --fill: rgba(20, 24, 40, 0.055);
+  --fill-hover: rgba(20, 24, 40, 0.1);
+
+  --glass-lit: rgba(255, 255, 255, 0.62);
+  --glass-shade: rgba(255, 255, 255, 0.4);
+  --glass-edge: rgba(20, 24, 40, 0.07);
+  --glass-glow: inset 0 1px 1px rgba(255, 255, 255, 0.9);
+  --glass-shadow: 0 1px 2px rgba(20, 24, 40, 0.05), 0 14px 34px -14px rgba(20, 24, 40, 0.2);
+  /* Highlight on the rim of the glass: strongest top left, faint on the sides,
+   * back again bottom right where light leaves the glass. */
+  --rim-angle: 155deg;
+  --rim-key: rgba(255, 255, 255, 1);
+  --rim-mid: rgba(255, 255, 255, 0.5);
+  --rim-back: rgba(255, 255, 255, 0.95);
+
+  /* How the glass answers the pointer: on the rim, across the surface, and when pressed.
+   * Pale glass has no room to get brighter, so here the surface darkens slightly instead. */
+  --rim-touch: 1;
+  --sheen: rgba(20, 24, 40, 0.075);
+  --ripple: rgba(20, 24, 40, 0.13);
+
+  --drop: rgba(20, 24, 40, 0.07);
+  --drop-lit: rgba(255, 255, 255, 0.85);
+  --drop-shade: rgba(255, 255, 255, 0.35);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #000000;
+  --text: #f5f5f7;
+  --muted: #86868b;
+  --soft: #c2c2c7;
+  --theme: #2997ff;
+  --award: #f56300;
+  --divider: rgba(255, 255, 255, 0.14);
+
+  --card: #161617;
+  --fill: rgba(255, 255, 255, 0.08);
+  --fill-hover: rgba(255, 255, 255, 0.14);
+
+  --glass-lit: rgba(58, 60, 70, 0.55);
+  --glass-shade: rgba(26, 27, 33, 0.5);
+  --glass-edge: rgba(0, 0, 0, 0.55);
+  --glass-glow: inset 0 1px 1px rgba(255, 255, 255, 0.08);
+  --glass-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 18px 40px -16px rgba(0, 0, 0, 0.75);
+  --rim-key: rgba(255, 255, 255, 0.5);
+  --rim-mid: rgba(255, 255, 255, 0.07);
+  --rim-back: rgba(255, 255, 255, 0.2);
+
+  --rim-touch: 0.95;
+  --sheen: rgba(255, 255, 255, 0.13);
+  --ripple: rgba(255, 255, 255, 0.3);
+
+  --drop: rgba(255, 255, 255, 0.11);
+  --drop-lit: rgba(255, 255, 255, 0.2);
+  --drop-shade: rgba(255, 255, 255, 0.07);
+}
+
+/* ---------------------------------------------------------------------------
+ * Base
+ * ------------------------------------------------------------------------ */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: -0.011em;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--theme);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 600;
+}
+
+/* Section headline. */
+h2 {
+  font-size: clamp(24px, 3.2vw, 28px);
+  line-height: 1.15;
+  letter-spacing: -0.012em;
+  margin: 0;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.container {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 108px 22px 0;
+}
+
+/* Section headline on the left, link to the full page on the right. */
+.section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 3.75rem 0 1rem;
+}
+
+/* Text link that ends in a chevron. */
+.cta {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  letter-spacing: inherit;
+  color: var(--theme);
+  cursor: pointer;
+}
+
+.cta:hover {
+  text-decoration: underline;
+}
+
+.cta::after {
+  content: "";
+  width: 0.36em;
+  height: 0.36em;
+  margin-left: 0.32em;
+  border-top: 0.09em solid currentColor;
+  border-right: 0.09em solid currentColor;
+  transform: rotate(45deg);
+}
+
+/* A link that opens something in place shows a plus, and a minus once it is open. */
+.cta-toggle::after {
+  content: "+";
+  width: auto;
+  height: auto;
+  border: 0;
+  transform: none;
+  font-weight: 400;
+}
+
+.cta-toggle[aria-expanded="true"]::after {
+  content: "−";
+}
+
+/* ---------------------------------------------------------------------------
+ * Cards (content) and glass (what floats above it)
+ * ------------------------------------------------------------------------ */
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+}
+
+.glass-panel {
+  /* Where the pointer is over the glass, and how close it is (0 far, 1 touching). */
+  --px: 50%;
+  --py: 0px;
+  --near: 0;
+  position: relative;
+  background: linear-gradient(var(--rim-angle), var(--glass-lit), var(--glass-shade));
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  backdrop-filter: blur(14px) saturate(180%);
+  box-shadow:
+    var(--glass-glow),
+    0 0 0 0.5px var(--glass-edge),
+    var(--glass-shadow);
+}
+
+/* The rim of the glass, drawn as a one-pixel ring. */
+.glass-panel::before,
+.nav-drop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  /* The fixed highlight, plus a brighter stretch of rim next to the pointer. */
+  background:
+    radial-gradient(110px circle at var(--px) var(--py), rgb(255 255 255 / calc(var(--rim-touch) * var(--near))), transparent 70%),
+    linear-gradient(var(--rim-angle), var(--rim-key) 0%, var(--rim-mid) 32%, var(--rim-mid) 68%, var(--rim-back) 100%);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Glass that reacts to the pointer: a soft sheen follows it across the surface,
+ * light spreads from where the glass is pressed, and the glass swells a little
+ * while it is held down. */
+.glass-fx {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.glass-sheen {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(130px circle at var(--px) var(--py), var(--sheen), transparent 70%);
+  opacity: var(--near);
+  transition: opacity 0.25s;
+}
+
+.glass-ripple {
+  position: absolute;
+  border-radius: 50%;
+  translate: -50% -50%;
+  background: radial-gradient(circle, var(--ripple), transparent 68%);
+  animation: glass-ripple 0.65s ease-out forwards;
+}
+
+@keyframes glass-ripple {
+  from {
+    scale: 0.08;
+    opacity: 1;
+  }
+  to {
+    scale: 1;
+    opacity: 0;
+  }
+}
+
+.glass-panel.interactive {
+  transition: transform 0.3s cubic-bezier(0.3, 0.9, 0.3, 1.5);
+}
+
+.glass-panel.interactive:active {
+  transform: scale(1.025);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-ripple {
+    display: none;
+  }
+
+  .glass-panel.interactive {
+    transition: none;
+    transform: none !important;
+  }
+}
+
+/* People who ask for less transparency or more contrast get a solid pill. */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .glass-panel {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: var(--card);
+    box-shadow:
+      0 0 0 1px var(--divider),
+      var(--glass-shadow);
+  }
+
+  .scroll-edge {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .glass-fx {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Navigation pill
+ * ------------------------------------------------------------------------ */
+
+/* Scroll edge effect: content fades and blurs as it slides under the pill, so
+ * the labels on the glass stay easy to read. */
+.scroll-edge {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 92px;
+  z-index: 40;
+  pointer-events: none;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--bg) 55%, transparent), transparent);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent);
+  mask-image: linear-gradient(to bottom, #000 35%, transparent);
+}
+
+.nav-wrap {
+  position: fixed;
+  top: 14px;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.nav-pill {
+  pointer-events: auto;
+  border-radius: 999px;
+  padding: 5px;
+}
+
+.nav-items {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  white-space: nowrap;
+}
+
+/* The selection. At rest it is a plain fill; while it slides to another link it
+ * turns into a drop of glass and lifts a little. Its leading edge moves first
+ * and the trailing edge catches up, so it stretches on the way. */
+.nav-drop {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 999px;
+  background: var(--drop);
+  pointer-events: none;
+  transition:
+    transform 0.3s cubic-bezier(0.3, 0.9, 0.3, 1.2),
+    box-shadow 0.3s;
+}
+
+.nav-drop::before {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.nav-drop.moving {
+  background: linear-gradient(var(--rim-angle), var(--drop-lit), var(--drop-shade));
+  box-shadow:
+    var(--glass-glow),
+    0 3px 10px -2px rgba(0, 0, 0, 0.25);
+  transform: scale(1.04, 1.16);
+}
+
+.nav-drop.moving::before {
+  opacity: 1;
+}
+
+.nav-drop.to-right {
+  transition:
+    right 0.26s cubic-bezier(0.3, 0.9, 0.3, 1.25),
+    left 0.46s cubic-bezier(0.3, 0.9, 0.3, 1.1),
+    transform 0.3s cubic-bezier(0.3, 0.9, 0.3, 1.2),
+    box-shadow 0.3s;
+}
+
+.nav-drop.to-left {
+  transition:
+    left 0.26s cubic-bezier(0.3, 0.9, 0.3, 1.25),
+    right 0.46s cubic-bezier(0.3, 0.9, 0.3, 1.1),
+    transform 0.3s cubic-bezier(0.3, 0.9, 0.3, 1.2),
+    box-shadow 0.3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-drop,
+  .nav-drop::before {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+.nav-items a,
+.theme-toggle {
+  position: relative;
+  z-index: 1;
+}
+
+.nav-items a {
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1;
+  padding: 10px 16px;
+  border-radius: 999px;
+  transition: background-color 0.2s;
+}
+
+.nav-items a:hover {
+  text-decoration: none;
+  background: var(--drop);
+}
+
+.nav-items a.active {
+  color: var(--theme);
+  background: var(--drop);
+}
+
+/* Once the drop is placed it marks the link, so the links drop their own fill. */
+.nav-items.has-drop a.active,
+.nav-items.has-drop a:hover,
+.nav-items.has-drop .theme-toggle:hover {
+  background: none;
+}
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.theme-toggle:hover {
+  background: var(--drop);
+}
+
+/* ---------------------------------------------------------------------------
+ * Home
+ * ------------------------------------------------------------------------ */
+
+.page-header h1 {
+  font-size: clamp(32px, 4.6vw, 40px);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  margin: 0 0 0.35rem;
+}
+
+.subtitle {
+  margin: 0 0 2rem;
+  font-size: 17px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+.intro {
+  display: flex;
+  gap: 3rem;
+  align-items: flex-start;
+}
+
+/* Running copy is a touch dimmer than the text colour; the words that matter
+ * sit at full strength and a little heavier. The difference is meant to be small. */
+.bio {
+  flex: 1;
+  line-height: 1.6;
+  color: var(--soft);
+}
+
+.bio strong {
+  font-weight: 500;
+  color: var(--text);
+}
+
+.bio p {
+  margin: 0 0 1em;
+}
+
+.profile {
+  order: 2;
+  flex: 0 0 220px;
+}
+
+.profile-frame {
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.profile-frame img {
+  display: block;
+  width: 100%;
+}
+
+.profile-links {
+  display: flex;
+  justify-content: center;
+  gap: 1.1rem;
+  margin-top: 0.9rem;
+}
+
+.profile-links a {
+  color: var(--text);
+  transition: color 0.2s;
+}
+
+.profile-links a:hover {
+  color: var(--theme);
+}
+
+@media (max-width: 640px) {
+  .intro {
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .profile {
+    order: 0;
+    flex: none;
+    width: 220px;
+  }
+
+  .section-header {
+    margin-top: 4rem;
+  }
+}
+
+table.news {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+table.news th,
+table.news td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.55rem 0.5rem 0.55rem 0;
+  border-top: 1px solid var(--divider);
+}
+
+table.news tr:first-child th,
+table.news tr:first-child td {
+  border-top: 0;
+}
+
+table.news th {
+  width: 8.5rem;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+table.news strong {
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  table.news th {
+    width: 6.5rem;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Papers
+ * ------------------------------------------------------------------------ */
+
+.paper-box {
+  border-radius: 24px;
+  padding: 1.4rem 1.75rem 0.3rem;
+  margin-bottom: 1.1rem;
+}
+
+/* Tile label ("Publications", "Preprints"). */
+.paper-box > h2,
+.paper-box > h3 {
+  margin: 0 0 0.15rem;
+  font-size: 19px;
+  line-height: 1.2;
+  letter-spacing: -0.008em;
+}
+
+ol.papers {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.paper {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 1.25rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--divider);
+}
+
+.paper:first-child {
+  border-top: 0;
+}
+
+/* Lets a wide BibTeX block scroll inside the box instead of pushing it wider. */
+.paper-body {
+  min-width: 0;
+}
+
+/* Venue column. The venue name is the heaviest thing in the entry, set at the
+ * title's size, so a reader running down the left edge reads ICLR, NeurIPS, ICML. */
+.paper-tag {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-size: 13px;
+  line-height: 1.45;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.paper-tag .venue {
+  font-size: 17px;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--theme);
+}
+
+.paper-tag .award {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: inherit;
+  color: var(--award);
+  cursor: pointer;
+}
+
+.paper-tag .award:hover {
+  text-decoration: underline;
+}
+
+.paper-title {
+  margin: 0 0 0.2rem;
+  font-size: 17px;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+/* Co-authors slightly dimmed, with my own name at full strength. */
+.paper-authors {
+  font-size: 15px;
+  color: var(--soft);
+}
+
+.paper-authors .me {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.more-authors {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  border-bottom: 1px dashed currentColor;
+}
+
+.more-authors:hover {
+  color: var(--text);
+}
+
+/* Full name of the conference or journal, as strong as the title. */
+.paper-venue {
+  margin-top: 0.1rem;
+  font-size: 15px;
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.paper-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin-top: 0.45rem;
+}
+
+.paper-links .cta {
+  font-size: 13px;
+}
+
+.paper-panel {
+  margin: 0.8rem 0 0;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  background: var(--fill);
+  font-size: 14px;
+}
+
+.bibtex {
+  overflow-x: auto;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+.paper-filter {
+  display: block;
+  width: min(100%, 320px);
+  margin: 0 0 1.5rem;
+  border-radius: 12px;
+  transition: box-shadow 0.15s;
+}
+
+.paper-filter input {
+  display: block;
+  width: 100%;
+  padding: 0.65rem 1rem;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--text);
+  outline: none;
+}
+
+.paper-filter:focus-within {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--theme) 55%, transparent);
+}
+
+@media (max-width: 640px) {
+  .paper-box {
+    padding: 1.2rem 1.1rem 0.3rem;
+  }
+
+  .paper {
+    display: block;
+  }
+
+  .paper-tag {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.5em;
+    margin-bottom: 0.15rem;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Blog
+ * ------------------------------------------------------------------------ */
+
+.post-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.post-card {
+  border-radius: 24px;
+  padding: 1.25rem 1.75rem;
+  margin-bottom: 1.1rem;
+}
+
+.post-title {
+  font-size: 19px;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  color: var(--text);
+}
+
+.post-card p {
+  margin: 0.3rem 0 0;
+}
+
+.post-meta {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.tag {
+  margin-left: 0.7rem;
+}
+
+.prose {
+  line-height: 1.65;
+}
+
+.prose h2 {
+  font-size: 24px;
+  line-height: 1.2;
+  margin: 2.25rem 0 0.7rem;
+}
+
+.prose h3 {
+  font-size: 19px;
+  line-height: 1.25;
+  margin: 1.75rem 0 0.5rem;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+}
+
+.prose th,
+.prose td {
+  text-align: left;
+  padding: 0.5rem 0.6rem;
+  border-bottom: 1px solid var(--divider);
+}
+
+.prose .katex {
+  letter-spacing: 0;
+}
+
+.prose .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.2rem 0;
+}
+
+/* ---------------------------------------------------------------------------
+ * CV and footer
+ * ------------------------------------------------------------------------ */
+
+.cv-frame {
+  border-radius: 24px;
+  padding: 8px;
+  margin-top: 1.1rem;
+}
+
+.cv-pdf {
+  display: block;
+  width: 100%;
+  height: 85vh;
+  border-radius: 20px;
+}
+
+.footer {
+  max-width: 980px;
+  margin: 5rem auto 0;
+  padding: 1rem 22px 2.5rem;
+  border-top: 1px solid var(--divider);
+  color: var(--muted);
+  font-size: 12px;
+}

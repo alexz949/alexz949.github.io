@@ -1,3 +1,9 @@
 **/*.map
 **/*.min.css
 **/*.min.js
+
+# Build output of the React site
+next-site/.next
+next-site/out
+next-site/public/assets
+next-site/next-env.d.ts
