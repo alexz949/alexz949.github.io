@@ -18,15 +18,15 @@ Full list on [Google Scholar](https://scholar.google.com/citations?user=lcFgmFEA
 {% include paper_box_style.liquid %}
 
 <div class="paper-box">
-  <h2 class="bibliography-section">publications</h2>
+  <h2 class="bibliography-section">Publications</h2>
   <div class="publications">
-    {% bibliography --query @*[status!=preprint] %}
+    {% bibliography --group_by none --query @*[status!=preprint] %}
   </div>
 </div>
 
 <div class="paper-box">
-  <h2 class="bibliography-section">preprints</h2>
+  <h2 class="bibliography-section">Preprints</h2>
   <div class="publications">
-    {% bibliography --query @*[status=preprint] %}
+    {% bibliography --group_by none --query @*[status=preprint] %}
   </div>
 </div>
