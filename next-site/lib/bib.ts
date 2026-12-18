@@ -1,4 +1,4 @@
-// Reads ../_bibliography/papers.bib (shared with the Jekyll site) into plain objects.
+// Reads ../_bibliography/papers.bib into plain objects.
 import { readFileSync } from "node:fs";
 import path from "node:path";
 

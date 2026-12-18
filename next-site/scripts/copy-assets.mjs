@@ -1,4 +1,4 @@
-// The Jekyll site keeps images and the CV under ../assets; copy them into public/ for Next.
+// Images and the CV are kept under ../assets; copy them into public/ for Next.
 import { cpSync, mkdirSync } from "node:fs";
 
 for (const dir of ["img", "pdf"]) {

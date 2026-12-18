@@ -1,4 +1,4 @@
-/** Static export so the site can be served from GitHub Pages like the Jekyll one. */
+/** Static export, so the site can be served from GitHub Pages. */
 const nextConfig = {
   output: "export",
   trailingSlash: true,

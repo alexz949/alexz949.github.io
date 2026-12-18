@@ -52,7 +52,7 @@ export default function PaperItem({ paper }: { paper: Paper }) {
         </div>
         <div className="paper-venue">{paper.venue}</div>
         <div className="paper-links">
-          {/* Same order as the Jekyll site: arXiv/DOI, Bib, then the other links */}
+          {/* The paper itself first (OpenReview, arXiv or DOI), then BibTeX, then the other links */}
           {paper.links.slice(0, 1).map(textLink)}
           <button type="button" className="cta cta-toggle" onClick={() => toggle("bib")} aria-expanded={open === "bib"}>
             BibTeX

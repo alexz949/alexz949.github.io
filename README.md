@@ -1,18 +1,24 @@
 # alexz949.github.io
 
-Personal academic website of Lixun (Alex) Zhang, built with [al-folio](https://github.com/alshedivat/al-folio) (MIT License).
+Personal academic website of Lixun (Alex) Zhang, built with [Next.js](https://nextjs.org) and exported as a static site.
 
-- Edit the homepage: `_pages/about.md`
+The site's code is in `next-site/`. Its content is in the repository root:
+
+- Add papers: `_bibliography/papers.bib`
+  - `status = {preprint}` puts a paper under Preprints
+  - `selected = {true}` shows it on the homepage
+  - `openreview = {id}` links to OpenReview instead of arXiv
+- Add news: add a file to `_news/` named `YYYY-MM-DD-title.md`
 - Write a post: add a file to `_posts/` named `YYYY-MM-DD-title.md`
-- Add papers: `_bibliography/papers.bib` (add `status = {preprint}` for preprints)
 - Update the CV: replace `assets/pdf/Lixun_Zhang_CV.pdf` (public copy, no phone number)
-- Site settings: `_config.yml`, social links: `_data/socials.yml`
+- Edit the homepage text and contact links: `next-site/app/page.tsx`
 
-Preview locally at http://localhost:4000 (needs Homebrew `ruby@3.3`):
+Preview locally at http://localhost:3000 (needs Node.js 20.9 or later):
 
 ```bash
-bundle install
-bundle exec jekyll serve --livereload
+cd next-site
+npm install
+npm run dev
 ```
 
 Pushing to `main` runs `.github/workflows/deploy.yml`, which builds the site into the `gh-pages` branch.

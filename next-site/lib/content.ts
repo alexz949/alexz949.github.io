@@ -1,4 +1,4 @@
-// News items and blog posts, read from the Jekyll folders (../_news, ../_posts).
+// News items and blog posts, read from ../_news and ../_posts.
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
