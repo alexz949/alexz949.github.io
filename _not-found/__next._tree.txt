@@ -1,4 +1,4 @@
 :HL["/_next/static/chunks/2o6uc5w_1sa9-.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"hwus-wtsyQd9dxV_udHrV","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"W5l1-uyNQZ7Z1qvVQlNQD","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
