@@ -1,5 +1,9 @@
 name: Deploy site
 
+# Builds the React site in next-site/ and publishes it to the gh-pages branch.
+# The site reads its content from the repository root: _bibliography/, _news/,
+# _posts/ and assets/.
+
 on:
   push:
     branches:
@@ -19,18 +23,19 @@ jobs:
     steps:
       - name: Checkout 🛎️
         uses: actions/checkout@v7
-      - name: Setup Ruby 💎
-        uses: ruby/setup-ruby@v1
+      - name: Setup Node.js ⚙️
+        uses: actions/setup-node@v7
         with:
-          ruby-version: "3.3"
-          bundler-cache: true
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: next-site/package-lock.json
+      - name: Install 💾
+        run: npm ci
+        working-directory: next-site
       - name: Build 🔧
-        run: bundle exec jekyll build
-        env:
-          JEKYLL_ENV: production
-      - name: Purge unused CSS 🧹
-        run: npx --yes purgecss -c purgecss.config.js
+        run: npm run build
+        working-directory: next-site
       - name: Deploy 🚀
         uses: JamesIves/github-pages-deploy-action@v4
         with:
-          folder: _site
+          folder: next-site/out
