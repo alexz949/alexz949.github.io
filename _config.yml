@@ -209,6 +209,7 @@ filtered_bibtex_keywords:
     hal,
     html,
     inspirehep_id,
+    openreview,
     pdf,
     pmid,
     poster,

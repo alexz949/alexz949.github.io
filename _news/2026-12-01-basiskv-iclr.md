@@ -4,4 +4,4 @@ date: 2026-12-01
 inline: true
 ---
 
-[BasisKV](https://arxiv.org/abs/2611.02583) is accepted to ICLR 2027.
+[BasisKV](https://openreview.net/forum?id=rkwjB4SHlt) is accepted to ICLR 2027.
